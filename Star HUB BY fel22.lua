@@ -43,8 +43,8 @@ local Th={
 local Theme=Th
 
 local CENTER_IMAGE = "rbxassetid://0"
-local LOGO_ID = ""
-local WAND_ID = ""
+local LOGO_ID = "rbxassetid://138002405841867"
+local WAND_ID = "rbxassetid://75569943947368"
 
 local IMG_B64 = {
 	logo = "",
