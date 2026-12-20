@@ -5242,10 +5242,39 @@ if not ok then warn("[Star Hub] auto-execute failed: " .. tostring(err)) end
 	end
 end
 
--- Compila e executa o hub embutido
-local __STARHUB_FN, __STARHUB_ERR = loadstring(__STARHUB_SRC, "=StarHub")
-if not __STARHUB_FN then
-	warn("[Star Hub] failed to compile: " .. tostring(__STARHUB_ERR))
-	return
+-- Compila e executa o hub embutido COM DETECÇÃO DE ERRO NA TELA
+local ok, err = pcall(function()
+	local fn, lerr = loadstring(__STARHUB_SRC, "=StarHub")
+	if not fn then
+		error("ERRO DE COMPILACAO: " .. tostring(lerr))
+	end
+	fn()
+end)
+
+if not ok then
+	local pg = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+	local old = pg:FindFirstChild("StarHub_DEBUG")
+	if old then old:Destroy() end
+	local sg = Instance.new("ScreenGui")
+	sg.Name = "StarHub_DEBUG"
+	sg.IgnoreGuiInset = true
+	sg.DisplayOrder = 9999
+	sg.Parent = pg
+	local frame = Instance.new("Frame", sg)
+	frame.Size = UDim2.new(0.85, 0, 0.35, 0)
+	frame.Position = UDim2.new(0.075, 0, 0.32, 0)
+	frame.BackgroundColor3 = Color3.fromRGB(30, 0, 0)
+	frame.BackgroundTransparency = 0.1
+	Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 10)
+	local lbl = Instance.new("TextLabel", frame)
+	lbl.Size = UDim2.new(1, -20, 1, -20)
+	lbl.Position = UDim2.new(0, 10, 0, 10)
+	lbl.BackgroundTransparency = 1
+	lbl.TextColor3 = Color3.fromRGB(255, 100, 100)
+	lbl.Font = Enum.Font.Code
+	lbl.TextSize = 14
+	lbl.TextWrapped = true
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+	lbl.TextYAlignment = Enum.TextYAlignment.Top
+	lbl.Text = "ERRO NO STAR HUB:\n\n" .. tostring(err)
 end
-__STARHUB_FN()
