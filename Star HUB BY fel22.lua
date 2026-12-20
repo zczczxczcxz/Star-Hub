@@ -5068,16 +5068,19 @@ end
 searchBox:GetPropertyChangedSignal("Text"):Connect(doSearch)
 searchClose.MouseButton1Click:Connect(function() SP.Visible = false; searchBox.Text = "" end)
 
-SB.MouseButton1Click:Connect(function()
-	SP.Visible = not SP.Visible
-	if SP.Visible then
-		searchBox.Text = ""
-		doSearch()
-		task.defer(function() searchBox:CaptureFocus() end)
-	else
-		searchBox:ReleaseFocus()
-	end
-end)
+local SB_Btn = MC:FindFirstChild("SearchButton", true)
+if SB_Btn then
+	SB_Btn.MouseButton1Click:Connect(function()
+		SP.Visible = not SP.Visible
+		if SP.Visible then
+			searchBox.Text = ""
+			doSearch()
+			task.defer(function() searchBox:CaptureFocus() end)
+		else
+			searchBox:ReleaseFocus()
+		end
+	end)
+end
 
 U.InputBegan:Connect(function(i, gp)
 	if SU or not _G.HUB_INJECTED then return end
