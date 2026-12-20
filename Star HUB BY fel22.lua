@@ -204,7 +204,7 @@ do
 
 	local mk=N("Frame",{Size=UDim2.new(0,36,0,36),Position=UDim2.new(0,12,0.5,-18),BackgroundColor3=Color3.fromRGB(8,8,10),ClipsDescendants=true},TB)
 	L.Round(mk,10); L.Stroke(mk,C.Pink,1.5,0)
-	local lg=N("ImageLabel",{Name="Logo",Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ScaleType=Enum.ScaleType.Crop,Image=LOGO_IMAGE},mk)
+local lg=N("ImageLabel",{Name="Logo",Size=UDim2.new(1,0,1,0),Position=UDim2.new(0,0,0,0),BackgroundTransparency=1,ScaleType=Enum.ScaleType.Fit,Image=LOGO_IMAGE},mk)
 	L.Round(lg,10); lg.Visible=(LOGO_IMAGE~="")
 
 	N("TextLabel",{Name="HubTitle",Size=UDim2.new(0,140,1,0),Position=UDim2.new(0,56,0,0),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=18,TextXAlignment=Enum.TextXAlignment.Left,TextColor3=C.Text,Text="STAR HUB"},TB)
