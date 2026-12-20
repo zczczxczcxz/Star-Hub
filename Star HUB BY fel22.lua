@@ -485,19 +485,19 @@ function L.AddToggle(p,tx,dv,cb,bk)
 	local N=L.New; local st=dv and true or false; local r=newRow(p,40)
 	local ht=N("TextButton",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text="",AutoButtonColor=false},r)
 	rowLabel(r,tx,bk and 220 or 80)
-	local sw=N("Frame",{Size=UDim2.new(0,38,0,22),Position=UDim2.new(1,-52,0.5,-11),BackgroundColor3=st and C.Purple or C.Off},r); L.Round(sw,11)
+	local sw=N("Frame",{Size=UDim2.new(0,38,0,22),Position=UDim2.new(1,-52,0.5,-11),BackgroundColor3=st and C.Purple or Color3.fromRGB(70,70,90)},r); L.Round(sw,11)
 	local kn=N("Frame",{Size=UDim2.new(0,16,0,16),Position=st and UDim2.new(0,19,0.5,-8) or UDim2.new(0,3,0.5,-8),BackgroundColor3=Color3.new(1,1,1)},sw); L.Round(kn,8)
 	local er
 	local function FT(fs)
 		if fs~=nil then st=fs else st=not st end
 		if fs==nil and er then L.NoteUsed(er) end
 		if bk then L.ActiveStates[bk]=st end
-		L.Tween(sw,0.18,{BackgroundColor3=st and C.Purple or C.Off})
+		L.Tween(sw,0.18,{BackgroundColor3=st and C.Purple or Color3.fromRGB(70,70,90)})
 		L.Tween(kn,0.18,{Position=st and UDim2.new(0,19,0.5,-8) or UDim2.new(0,3,0.5,-8)})
 		cb(st)
 	end
 	ht.MouseButton1Click:Connect(function() FT() end); Tg[tx]=FT
-	local c={default=st,get=function() return st end,set=function(v) v=v and true or false; if v~=st then FT(v) end end,setSilent=function(v) st=v and true or false; if bk then L.ActiveStates[bk]=st end; sw.BackgroundColor3=st and C.Purple or C.Off; kn.Position=st and UDim2.new(0,19,0.5,-8) or UDim2.new(0,3,0.5,-8) end}
+	local c={default=st,get=function() return st end,set=function(v) v=v and true or false; if v~=st then FT(v) end end,setSilent=function(v) st=v and true or false; if bk then L.ActiveStates[bk]=st end; sw.BackgroundColor3=st and C.Purple or Color3.fromRGB(70,70,90); kn.Position=st and UDim2.new(0,19,0.5,-8) or UDim2.new(0,3,0.5,-8) end}
 	L.RegisterControl("toggle",p,tx,c); er=L.Index("toggle",p,tx,r,{ctl=c,bind=bk})
 	if bk then
 		L.BindsRegistry[bk]={Name=tx,IsToggle=true}
